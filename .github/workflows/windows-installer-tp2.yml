@@ -1,0 +1,43 @@
+# Gera o executável portátil e o instalador do TP2 para Windows numa máquina
+# Windows do GitHub (o jpackage não gera pacotes de Windows a partir do Linux).
+#
+# Como executar: aba "Actions" do repositório → "Windows installer (TP2)" → "Run workflow".
+# Também roda automaticamente ao publicar uma tag "tp2-v*" (ex.: tp2-v1.0.0).
+# Os arquivos gerados ficam em "Artifacts", no resumo da execução.
+name: Windows installer (TP2)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['tp2-v*']
+
+jobs:
+  build:
+    runs-on: windows-2025
+    defaults:
+      run:
+        working-directory: tp2
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: tp2/pom.xml
+
+      - name: Gerar executável e instalador
+        shell: pwsh
+        run: ./packaging/windows/build-installer.ps1
+
+      - name: Publicar os arquivos gerados
+        uses: actions/upload-artifact@v4
+        with:
+          name: cg-tp2-windows
+          path: |
+            tp2/dist/*.exe
+            tp2/dist/*.zip
+          if-no-files-found: error

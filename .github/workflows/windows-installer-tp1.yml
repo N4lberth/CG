@@ -1,19 +1,22 @@
-# Gera o executável portátil e o instalador para Windows numa máquina Windows
-# do GitHub (o jpackage não gera pacotes de Windows a partir do Linux).
+# Gera o executável portátil e o instalador do TP1 para Windows numa máquina
+# Windows do GitHub (o jpackage não gera pacotes de Windows a partir do Linux).
 #
-# Como executar: aba "Actions" do repositório → "Windows installer" → "Run workflow".
-# Também roda automaticamente ao publicar uma tag "v*" (ex.: v1.0.0).
+# Como executar: aba "Actions" do repositório → "Windows installer (TP1)" → "Run workflow".
+# Também roda automaticamente ao publicar uma tag "tp1-v*" (ex.: tp1-v1.0.0).
 # Os arquivos gerados ficam em "Artifacts", no resumo da execução.
-name: Windows installer
+name: Windows installer (TP1)
 
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    tags: ['tp1-v*']
 
 jobs:
   build:
     runs-on: windows-2025
+    defaults:
+      run:
+        working-directory: tp1
     steps:
       - name: Baixar o código
         uses: actions/checkout@v5
@@ -24,6 +27,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: tp1/pom.xml
 
       - name: Gerar executável e instalador
         shell: pwsh
@@ -34,6 +38,6 @@ jobs:
         with:
           name: cg-tp1-windows
           path: |
-            dist/*.exe
-            dist/*.zip
+            tp1/dist/*.exe
+            tp1/dist/*.zip
           if-no-files-found: error

@@ -4,7 +4,7 @@
 #   - JDK 21 (com jpackage) no PATH ou em JAVA_HOME
 #   - WiX Toolset 3.x (necessario para o jpackage gerar .exe/.msi)
 #
-# Uso, na raiz do projeto ou em qualquer pasta:
+# Uso, na pasta tp1 ou em qualquer pasta:
 #   powershell -ExecutionPolicy Bypass -File packaging\windows\build-installer.ps1
 #
 # Saida em dist\:

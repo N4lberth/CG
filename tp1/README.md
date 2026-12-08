@@ -31,9 +31,10 @@ Os caminhos abaixo são relativos a `src/main/java/cg/tp1/`.
 
 ## Como executar
 
-É necessário o **JDK 21**. O Maven não precisa estar instalado, pois o projeto inclui o Maven Wrapper.
+É necessário o **JDK 21**. O Maven não precisa estar instalado, pois o projeto inclui o Maven Wrapper. Execute os comandos dentro da pasta `tp1`:
 
 ```bash
+cd tp1
 ./mvnw javafx:run        # Linux / macOS
 mvnw.cmd javafx:run      # Windows
 ```
@@ -136,15 +137,15 @@ O instalador é gerado pelo `jpackage` (JDK 21) a partir de uma imagem de runtim
 
 O `jpackage` só gera pacotes de Windows em um computador Windows. Há duas formas de gerá-los.
 
-**GitHub Actions** (a partir de qualquer sistema): no repositório, abrir *Actions → Windows installer → Run workflow*. Ao final, os arquivos ficam disponíveis em *Artifacts*.
+**GitHub Actions** (a partir de qualquer sistema): no repositório, abrir *Actions → Windows installer (TP1) → Run workflow*. Ao final, os arquivos ficam disponíveis em *Artifacts*.
 
-**Em um computador Windows**, com JDK 21 e [WiX Toolset 3](https://github.com/wixtoolset/wix3/releases) instalados:
+**Em um computador Windows**, com JDK 21 e [WiX Toolset 3](https://github.com/wixtoolset/wix3/releases) instalados, dentro da pasta `tp1`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\windows\build-installer.ps1
 ```
 
-Arquivos gerados em `dist\`:
+Arquivos gerados em `tp1\dist\`:
 
 | Arquivo | Conteúdo |
 |---|---|

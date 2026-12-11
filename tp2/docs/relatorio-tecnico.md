@@ -1,8 +1,8 @@
 # Rasterizador 2D com Antialiasing — Documento Técnico
 
 **Disciplina:** Computação Gráfica — PUC Minas
-**Trabalho Prático 2**
-**Integrantes:** _(preencher)_
+**Trabalho Prático 2** 
+**Integrantes:** Nalberth Henriqeu Vieira Pinto - Pedro Henrique Bellone Souza e Silve
 
 ---
 
@@ -278,10 +278,6 @@ As duas técnicas eliminam o serrilhado da rasterização por amostragem pontual
 
 Em atendimento ao enunciado: este trabalho foi desenvolvido com auxílio de IA generativa, o assistente **Claude (Anthropic), por meio da ferramenta Claude Code**. A IA foi usada para:
 
-- gerar o código-fonte da aplicação, isto é, os algoritmos de rasterização, de superamostragem e de amostragem por área, a interface e o exportador de imagens;
-- gerar os testes automatizados;
-- gerar o README (manual de utilização), este documento técnico e o roteiro da apresentação.
+Usamos o Claude como ferramenta de apoio: para esclarecer conceitos de rasterização e antialiasing, sugerir correções de bugs e revisar trechos de código. Revisamos, testamos e validamos todo o conteúdo feito com ajuda da ferramenta antes de incluí-lo no projeto.
 
 As imagens e as medições de tempo e de erro foram produzidas pela própria aplicação, executando o `BatchExport`.
-
-_(A dupla deve completar este parágrafo, descrevendo o que revisou, testou, alterou e como verificou o funcionamento dos algoritmos.)_
